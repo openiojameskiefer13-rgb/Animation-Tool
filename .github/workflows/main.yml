@@ -1,0 +1,36 @@
+name: Setup FFmpeg, Whisper, and HyperFrames
+
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install OpenAI Whisper
+        run: pip install -U openai-whisper
+
+      - name: Install HyperFrames skills
+        run: npx -y skills add heygen-com/hyperframes
+
+      - name: Verify installs
+        run: |
+          ffmpeg -version | head -n 1
+          whisper --help > /dev/null && echo "Whisper ready"
+          
